@@ -17,3 +17,4 @@ Fecha, decisión y motivo. Sin el motivo, alguien la deshace.
 | 2026-12-24 | Las fotos del QR se guardan en la base | En Vercel el disco no se conserva. Si crecen mucho, pasar a un almacén de archivos |
 | 2026-12-24 | Subir a `main` en GitHub publica el sitio de pruebas | Lo pidió el dueño. Las migraciones siguen a mano, para que ningún cambio de la base se aplique sin revisarlo |
 | 2026-12-24 | Se despacha a las 52 comunas de la Región Metropolitana | Lo pidió el dueño. Tarifas de ejemplo según distancia a La Vega, de $2.000 a $12.000. El admin puede apagar cualquiera |
+| 2026-12-24 | En el sitio de pruebas quedan apagadas las 18 comunas más lejanas (tarifa de ejemplo de $6.500 o más) | Lo pidió el dueño. Con ellas, dos camiones tardarían unas 16 horas cada uno. Se encienden en Ajustes; una base nueva parte con las 52 activas |

@@ -103,7 +103,7 @@ function CommunePicker({ communes, onChoose }: { communes: Commune[]; onChoose: 
   return <>
     <Field label="Buscar comuna" type="search" autoComplete="off" value={q} onChange={(e) => setQ(e.target.value)} />
     <ul className="mt-3 min-h-[50dvh] divide-y divide-line">{found.map((c) => <li key={c.code}><button type="button" className="flex min-h-12 w-full items-center justify-between text-left font-medium" onClick={() => onChoose(c)}><span>{c.name}</span><span className="text-soft tabular-nums">{clp(c.delivery_fee_clp)}</span></button></li>)}
-      {found.length === 0 && <li className="py-4 text-soft">No despachamos a “{q.trim()}”. Revisa cómo está escrita: llegamos solo a la Región Metropolitana.</li>}
+      {found.length === 0 && <li className="py-4 text-soft">No encontramos “{q.trim()}”. Revisa cómo está escrita; si está bien, todavía no llegamos ahí.</li>}
     </ul>
   </>;
 }
