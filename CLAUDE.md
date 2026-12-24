@@ -12,6 +12,11 @@ Tienda única que vende verduras y frutas de La Vega con entrega al día siguien
 - `pnpm db:reset` borra los datos locales (cierra la app antes)
 - `node scripts/build-brand.mjs` regenera logos e íconos; no los edites a mano
 
+## Sitio de pruebas
+- Vercel (São Paulo) con base Neon gratuita. No escribas su dirección aquí: el repositorio es público y el sitio permite entrar como admin. Con `DATABASE_URL` la app usa la nube; sin ella, la base local.
+- Publicar: `npx vercel deploy --prod` desde la raíz. Subir a GitHub no publica.
+- Si hay SQL nuevo, primero `scripts/migrate-cloud.mjs` con las variables de producción en un archivo fuera del repositorio.
+
 ## Reglas
 1. Interfaz en español de Chile; código en inglés. Móvil primero.
 2. Ningún monto viene del cliente: se calcula en la base y queda congelado en el pedido. Enteros con sufijo `_clp`.

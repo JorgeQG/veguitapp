@@ -7,7 +7,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 const pg = createRequire(new URL('../packages/db/package.json', import.meta.url))('pg');
 const url = process.env.DATABASE_URL_UNPOOLED ?? process.env.DATABASE_URL;
 if (!url) throw new Error('Falta DATABASE_URL');
-const c = new pg.Client({ connectionString: url });
+const c = new pg.Client({ connectionString: url.replace('sslmode=require', 'sslmode=verify-full') });
 const read = (f) => readFileSync(new URL(`../supabase/${f}`, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
 
 await c.connect();

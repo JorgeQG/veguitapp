@@ -2,7 +2,8 @@ import pg from 'pg';
 import type { Caller } from './index';
 
 export function openCloudDb(url: string): pg.Pool {
-  return new pg.Pool({ connectionString: url, max: 5, idleTimeoutMillis: 10_000, connectionTimeoutMillis: 15_000 });
+  // verify-full: exige que el certificado sea del servidor, también en versiones futuras de pg.
+  return new pg.Pool({ connectionString: url.replace('sslmode=require', 'sslmode=verify-full'), max: 5, idleTimeoutMillis: 10_000, connectionTimeoutMillis: 15_000 });
 }
 
 /** Igual que rpc() local: identidad y rol valen solo dentro de la transacción. */
