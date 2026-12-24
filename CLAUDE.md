@@ -14,8 +14,8 @@ Tienda única que vende verduras y frutas de La Vega con entrega al día siguien
 
 ## Sitio de pruebas
 - Vercel (São Paulo) con base Neon gratuita. No escribas su dirección aquí: el repositorio es público y el sitio permite entrar como admin. Con `DATABASE_URL` la app usa la nube; sin ella, la base local.
-- Publicar: `npx vercel deploy --prod` desde la raíz. Subir a GitHub no publica.
-- Si hay SQL nuevo, primero `scripts/migrate-cloud.mjs` con las variables de producción en un archivo fuera del repositorio.
+- Subir a `main` publica solo. Las otras ramas generan una vista previa sin base de datos: la tienda no carga ahí.
+- Si hay SQL nuevo, antes de subir corre `scripts/migrate-cloud.mjs` con las variables de producción en un archivo fuera del repositorio.
 
 ## Reglas
 1. Interfaz en español de Chile; código en inglés. Móvil primero.

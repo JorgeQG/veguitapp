@@ -15,3 +15,4 @@ Fecha, decisión y motivo. Sin el motivo, alguien la deshace.
 | 2026-12-24 | Sitio de pruebas en Vercel con base Neon gratuita, no Supabase | Los dos proyectos gratis de Supabase están ocupados por otras apps. Son las mismas migraciones: se puede volver a Supabase |
 | 2026-12-24 | El sitio de pruebas queda abierto, sin protección de acceso | Lo pidió el dueño. Cualquiera con el enlace puede entrar como admin: solo datos inventados hasta que haya ingreso real |
 | 2026-12-24 | Las fotos del QR se guardan en la base | En Vercel el disco no se conserva. Si crecen mucho, pasar a un almacén de archivos |
+| 2026-12-24 | Subir a `main` en GitHub publica el sitio de pruebas | Lo pidió el dueño. Las migraciones siguen a mano, para que ningún cambio de la base se aplique sin revisarlo |
