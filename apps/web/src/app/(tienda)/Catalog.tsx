@@ -2,13 +2,13 @@
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { clp, estimateCart } from '@veguitapp/shared';
+import { plain } from '@/lib/format';
 import { ProductPhoto } from '@/components/ProductPhoto';
 import { Stepper } from '@/components/ui';
 import { setQty, useCart } from '@/lib/cart';
 import type { Shop } from '@/lib/types';
 
 const CATS = [['', 'Todo'], ['verduras', 'Verduras'], ['frutas', 'Frutas'], ['hierbas', 'Hierbas'], ['despensa', 'Despensa']] as const;
-const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 export function Catalog({ shop }: { shop: Shop }) {
   const cart = useCart();

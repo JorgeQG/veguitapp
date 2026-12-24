@@ -29,10 +29,10 @@ insert into public.communes (code, name, active, delivery_fee_clp, lat, lng) val
   ('san-miguel', 'San Miguel', true, 3000, -33.4970, -70.6510),
   ('san-joaquin', 'San Joaquín', true, 3000, -33.4950, -70.6280),
   ('macul', 'Macul', true, 3000, -33.4870, -70.5980),
-  ('huechuraba', 'Huechuraba', false, 3500, -33.3740, -70.6390),
-  ('renca', 'Renca', false, 3500, -33.4040, -70.7150),
-  ('las-condes', 'Las Condes', false, 3500, -33.4080, -70.5670),
-  ('vitacura', 'Vitacura', false, 3500, -33.3880, -70.5830);
+  ('huechuraba', 'Huechuraba', true, 3500, -33.3740, -70.6390),
+  ('renca', 'Renca', true, 3500, -33.4040, -70.7150),
+  ('las-condes', 'Las Condes', true, 3500, -33.4080, -70.5670),
+  ('vitacura', 'Vitacura', true, 3500, -33.3880, -70.5830);
 
 insert into public.products (slug, name, category, unit_label, price_clp, weight_g, available, sort) values
   ('tomate', 'Tomate larga vida', 'verduras', '1 kg', 1490, 1000, true, 1),

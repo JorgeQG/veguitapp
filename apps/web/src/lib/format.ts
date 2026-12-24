@@ -9,3 +9,7 @@ export const ago = (ts: string) => {
   return s < 60 ? 'hace menos de 1 min' : s < 3600 ? `hace ${Math.round(s / 60)} min` : `hace ${Math.round(s / 3600)} h`;
 };
 export const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+/** Orden alfabético en español: la Ñ va después de la N. */
+export const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, 'es');
+/** Sin tildes ni mayúsculas, para buscar. */
+export const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();

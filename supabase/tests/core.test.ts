@@ -97,10 +97,23 @@ describe('pedido y dinero', () => {
   test('rechazos: mínimo, comuna, agotado, cantidad, fecha cambiada', async () => {
     await expect(place(client, { items: [{ product_id: products.cilantro, qty: 1 }] })).rejects.toThrow('La compra mínima es de $15.000');
     await expect(place(client, { items: [] })).rejects.toThrow(/vacío/);
+    await expect(place(client, { commune_code: 'valparaiso' })).rejects.toThrow(/comuna/);
+    await rpc(db, admin, 'admin_update_commune', { p_code: 'vitacura', p_fee_clp: 3500, p_active: false });
     await expect(place(client, { commune_code: 'vitacura' })).rejects.toThrow(/comuna/);
     await expect(place(client, { items: [{ product_id: products.papa, qty: 10 }, { product_id: products.albahaca, qty: 1 }] })).rejects.toThrow(/disponible/);
     await expect(place(client, { items: [{ product_id: products.papa, qty: 20 }, { product_id: products.palta, qty: -1 }] })).rejects.toThrow();
     await expect(place(client, { expected_date: '2020-01-01' })).rejects.toThrow(/cambió/);
+  });
+  test('se puede pedir desde las 52 comunas de la Región Metropolitana', async () => {
+    const { communes } = await rpc<any>(db, client, 'get_shop');
+    expect(communes).toHaveLength(52);
+    expect(new Set(communes.map((c: any) => c.name)).size).toBe(52);
+    for (const c of communes) {
+      expect(c.lat > -34.3 && c.lat < -32.9 && c.lng > -71.8 && c.lng < -69.7, c.name).toBe(true);
+      expect(c.delivery_fee_clp, c.name).toBeGreaterThan(0);
+    }
+    const o = await place(client, { commune_code: 'melipilla' });
+    expect((await one('select delivery_fee_clp d from orders where id=$1', [o])).d).toBe(12000);
   });
   test('despacho gratis desde el monto configurado', async () => {
     const o = await place(client, { items: [{ product_id: products.palta, qty: 10 }] });

@@ -7,7 +7,7 @@ import { LiveMap } from '@/components/Map';
 import { ProductPhoto } from '@/components/ProductPhoto';
 import { Field, Notice, Sheet, Stepper } from '@/components/ui';
 import { clearCart, setQty, useCart } from '@/lib/cart';
-import { fmtDay } from '@/lib/format';
+import { byName, fmtDay, plain } from '@/lib/format';
 import type { Commune, Shop } from '@/lib/types';
 import { placeOrder } from '@/server/actions';
 
@@ -91,9 +91,19 @@ export function Checkout({ shop, signedIn }: { shop: Shop; signedIn: boolean }) 
         : <Link href="/ingresar?next=/pedido" className="btn-main w-full">Ingresar para pedir</Link>}
 
       <Sheet open={choosing} onClose={() => setChoosing(false)} title="Tu comuna">
-        <ul className="divide-y divide-line">{shop.communes.map((c) => <li key={c.code}><button type="button" className="flex min-h-12 w-full items-center justify-between text-left font-medium" onClick={() => { if (c.code !== commune?.code) setPin(null); setCommune(c); setChoosing(false); setError(''); }}><span>{c.name}</span><span className="text-soft tabular-nums">{clp(c.delivery_fee_clp)}</span></button></li>)}</ul>
-        <p className="mt-4 text-sm text-soft">Si tu comuna no está, todavía no llegamos ahí.</p>
+        <CommunePicker communes={shop.communes} onChoose={(c) => { if (c.code !== commune?.code) setPin(null); setCommune(c); setChoosing(false); setError(''); }} />
       </Sheet>
     </div>
   );
+}
+
+function CommunePicker({ communes, onChoose }: { communes: Commune[]; onChoose: (c: Commune) => void }) {
+  const [q, setQ] = useState('');
+  const found = [...communes].sort(byName).filter((c) => plain(c.name).includes(plain(q.trim())));
+  return <>
+    <Field label="Buscar comuna" type="search" autoComplete="off" value={q} onChange={(e) => setQ(e.target.value)} />
+    <ul className="mt-3 min-h-[50dvh] divide-y divide-line">{found.map((c) => <li key={c.code}><button type="button" className="flex min-h-12 w-full items-center justify-between text-left font-medium" onClick={() => onChoose(c)}><span>{c.name}</span><span className="text-soft tabular-nums">{clp(c.delivery_fee_clp)}</span></button></li>)}
+      {found.length === 0 && <li className="py-4 text-soft">No despachamos a “{q.trim()}”. Revisa cómo está escrita: llegamos solo a la Región Metropolitana.</li>}
+    </ul>
+  </>;
 }

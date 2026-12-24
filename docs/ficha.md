@@ -7,7 +7,7 @@ Estado: **en construcción** desde el 2026-12-24 (aprobaste partir por la interf
 - [D] Tienda única: compras en La Vega y revendes con tu precio. Sin comisiones ni pagos a terceros.
 - [D] El cliente pide hoy y recibe al día siguiente. Se compra y se arma de madrugada; los camiones salen en la mañana.
 - [D] Pago completo en línea al pedir.
-- [D] Se parte con 10 a 15 comunas cercanas entre sí, que el admin activa o desactiva.
+- [D] Se despacha a las 52 comunas de la Región Metropolitana (2026-12-24; antes, 10 a 15 cercanas). El admin activa o desactiva cada una.
 - [D] Tarifa de despacho por comuna, compra mínima y despacho gratis sobre cierto total.
 - [S] La Vega Central de Santiago; pesos chilenos; zona horaria `America/Santiago`; Mercado Pago.
 - [S] Clientes: solo personas, sin factura de empresa al inicio.
@@ -76,7 +76,7 @@ Se agregan: catálogo y carro, cierre diario, lista de compra, cajas con QR, rut
 ## Pendiente de tu decisión
 Ninguno impide empezar la Fase 0. Al lado, la fase que lo necesita.
 1. Nombre: **Veguitapp**, decidido el 2026-12-24. Falta el dominio y revisar en INAPI que la marca esté libre.
-2. Lista de comunas (Fase 1). Propuesta: Recoleta, Independencia, Santiago, Providencia, Ñuñoa, Conchalí, Quinta Normal, Estación Central, San Miguel, San Joaquín, Macul, Huechuraba, Renca, Las Condes, Vitacura.
+2. Comunas: las 52 de la Región Metropolitana, decidido el 2026-12-24. Falta definir si las rurales salen todos los días.
 3. Hora de cierre, días de despacho y feriados (Fase 1).
 4. Tarifas por comuna, compra mínima y monto de despacho gratis (Fase 1).
 5. Cantidad de camiones y cajas que caben en cada uno (Fase 5).
