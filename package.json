@@ -1,0 +1,19 @@
+{
+  "name": "veguitapp",
+  "private": true,
+  "packageManager": "pnpm@10.34.10",
+  "scripts": {
+    "dev": "pnpm --filter @veguitapp/web dev",
+    "build": "pnpm --filter @veguitapp/web build",
+    "start": "pnpm --filter @veguitapp/web start",
+    "typecheck": "pnpm -r typecheck",
+    "test": "vitest run",
+    "db:reset": "node scripts/reset-local-db.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@types/node": "^24",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2"
+  }
+}

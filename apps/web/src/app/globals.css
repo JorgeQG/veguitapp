@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+@theme inline {
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-sign: var(--font-marker), cursive;
+}
+@theme {
+  --color-ink: #1c2a21;
+  --color-soft: #51604f;
+  --color-leaf: #14613a;
+  --color-leaf-dark: #0e4829;
+  --color-mist: #eef2ec;
+  --color-line: #d3dcd0;
+  --color-sign: #ffe600;
+  --color-bad: #b3261e;
+}
+@layer base {
+  html { overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+  body { overflow-x: clip; background: #fff; color: var(--color-ink); }
+  button, [role='button'], summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-leaf); outline-offset: 2px; }
+  @media (pointer: coarse) { html { overscroll-behavior: none; } }
+}
+@utility btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-center font-semibold disabled:opacity-50; }
+@utility btn-main { @apply btn bg-leaf text-white hover:bg-leaf-dark; }
+@utility btn-plain { @apply btn border border-line bg-white text-ink hover:bg-mist; }
+@utility sign { @apply inline-block -rotate-2 bg-sign px-2 py-0.5 font-sign leading-tight text-ink; }
+@utility awning {
+  height: 26px;
+  background: repeating-linear-gradient(90deg, var(--color-leaf) 0 26px, #fff 26px 52px);
+  mask: radial-gradient(circle at 13px 13px, #000 13px, transparent 13.5px) 0 0 / 26px 26px repeat-x, linear-gradient(#000 0 0) 0 0 / 100% 13px no-repeat;
+  border-top: 1px solid var(--color-leaf);
+}
+.sheet { animation: sheet-in 180ms ease-out; }
+@keyframes sheet-in { from { transform: translateY(40px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sheet { animation: none; } }
+.pin { display: grid; place-items: center; border-radius: 999px; border: 2px solid #fff; font: 700 13px var(--font-sans); color: #fff; }
+.leaflet-container { font: inherit; z-index: 0; }
+@media print {
+  .no-print { display: none !important; }
+  @page { size: 100mm 100mm; margin: 0; }
+  .label { break-after: page; border: 0 !important; width: 100mm !important; height: 99mm !important; }
+}
+@utility no-bar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
